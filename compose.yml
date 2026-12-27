@@ -10,6 +10,8 @@
 
 services:
   brain:
+    # Set SPRUCER_RESTART_POLICY=unless-stopped on always-on lab hosts.
+    restart: "${SPRUCER_RESTART_POLICY:-no}"
     build:
       context: .
       dockerfile: Dockerfile.brain
@@ -39,6 +41,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   web:
+    restart: "${SPRUCER_RESTART_POLICY:-no}"
     build:
       context: ./web
       dockerfile: Dockerfile
